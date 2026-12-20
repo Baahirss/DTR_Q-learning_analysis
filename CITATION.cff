@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "dtr-qlearn: Q-learning for multi-stage dynamic treatment regimes"
+type: software
+authors:
+  - alias: Baahirss
+repository-code: "https://github.com/Baahirss/DTR_Q-learning_analysis"
+license: MIT
+version: 0.1.0
+date-released: "2026-12-20"
+keywords:
+  - dynamic treatment regimes
+  - q-learning
+  - reinforcement learning
+  - sample size
+  - simulation
