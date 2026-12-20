@@ -1,0 +1,97 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dtr-qlearn"
+version = "0.1.0"
+description = "Q-learning for multi-stage dynamic treatment regimes, with a synthetic simulator and sample-size experiments."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Baahirss" }]
+maintainers = [{ name = "Baahirss" }]
+keywords = [
+    "dynamic treatment regimes",
+    "q-learning",
+    "reinforcement learning",
+    "sample size",
+    "statistical power",
+    "simulation",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scikit-learn>=1.2",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+app = ["matplotlib>=3.7", "streamlit>=1.30"]
+notebook = ["matplotlib>=3.7", "jupyter>=1.0"]
+dev = [
+    "matplotlib>=3.7",
+    "pytest>=7.4",
+    "ruff==0.17.8",
+    "mypy>=1.8",
+    "pandas-stubs>=2.0",
+    "build>=1.0",
+    "nbclient>=0.9",
+    "nbformat>=5.9",
+    "ipykernel>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Baahirss/DTR_Q-learning_analysis"
+Repository = "https://github.com/Baahirss/DTR_Q-learning_analysis"
+Issues = "https://github.com/Baahirss/DTR_Q-learning_analysis/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dtr_qlearn = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "slow: long-running regression checks (deselect with '-m \"not slow\"')",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["tests/reference/original_thesis_code.py", "research"]
+
+[tool.ruff.lint]
+# E7 includes E701, E702 and E703, which forbid several statements on one line.
+select = ["E", "W", "F", "I", "N", "UP", "B", "D419", "PT"]
+ignore = ["N803", "N806"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.10"
+strict_optional = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+files = ["src/dtr_qlearn"]

@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Tools
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Local settings and secrets
+.env
+.env.*
+*.key
+.streamlit/secrets.toml
+
+# Study data must never be committed. The e-cOAch data are confidential.
+data/
+output/
+research/output/
+*.zip
+survey_*.csv
+export_*.csv
+*.xlsx
+*.sav
+*.parquet
+
+# Operating system files
+.DS_Store
+Thumbs.db
