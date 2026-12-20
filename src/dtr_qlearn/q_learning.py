@@ -471,7 +471,9 @@ class QLearning:
         action_array = np.asarray(self.actions, dtype=object)
         results["recommended_action"] = action_array[best_index]
         results["recommended_value"] = best_value
-        results["second_best_action"] = np.where(has_second, action_array[second_index], None)
+        second_best_actions = action_array[second_index].copy()
+        second_best_actions[~has_second] = None
+        results["second_best_action"] = second_best_actions
         results["second_best_value"] = np.where(has_second, second_value, np.nan)
         results["q_margin"] = results["recommended_value"] - results["second_best_value"]
 

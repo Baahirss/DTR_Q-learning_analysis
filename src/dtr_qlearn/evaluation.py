@@ -84,8 +84,8 @@ def calculate_simulation_truth(
     sequence_values = np.zeros((len(possible_sequences), len(baseline)))
 
     for sequence_index, sequence in enumerate(possible_sequences):
-        previous_reward = np.zeros(len(baseline))
-        total_value = np.zeros(len(baseline))
+        previous_reward: np.ndarray = np.zeros(len(baseline))
+        total_value: np.ndarray = np.zeros(len(baseline))
 
         for stage, action in enumerate(sequence, start=1):
             expected_rewards = simulation_expected_rewards(
